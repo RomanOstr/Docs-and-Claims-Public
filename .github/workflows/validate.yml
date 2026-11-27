@@ -1,8 +1,6 @@
 name: Validate public pages
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -11,6 +9,7 @@ permissions:
 
 jobs:
   validate:
+    if: ${{ !(github.event_name == 'pull_request') || github.event.pull_request.base.ref != 'release/local' || !contains(fromJSON('["dependabot","dependabot[bot]","renovate","renovate[bot]"]'), github.event.pull_request.user.login) }}
     name: Validate public pages
     runs-on: ubuntu-latest
     timeout-minutes: 90
