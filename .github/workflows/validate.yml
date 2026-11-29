@@ -10,7 +10,7 @@ permissions:
 jobs:
   validate:
     if: ${{ !(github.event_name == 'pull_request') || !contains(fromJSON('["dependabot","dependabot[bot]","renovate","renovate[bot]"]'), github.event.pull_request.user.login) }}
-    name: Validate public pages
+    name: validate-repository
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
