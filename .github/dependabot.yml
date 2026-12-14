@@ -5,4 +5,3 @@ updates:
     target-branch: release/local
     schedule:
       interval: monthly
-    open-pull-requests-limit: 2
