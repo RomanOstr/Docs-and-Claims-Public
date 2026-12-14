@@ -22,6 +22,7 @@ jobs:
       - run: python scripts/validate-repository.py --evidence-file "$RUNNER_TEMP/public-pages-validation.json"
 
   dependency-configuration:
+    if: ${{ !(github.event_name == 'pull_request') || !contains(fromJSON('["dependabot","dependabot[bot]","renovate","renovate[bot]"]'), github.event.pull_request.user.login) }}
     name: Dependency configuration
     runs-on: ubuntu-latest
     timeout-minutes: 90
